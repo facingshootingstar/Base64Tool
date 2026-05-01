@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Base64Tool — Encoder/Decoder & Hash Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="app">
+    <h1 class="title">🔑 Base64<span class="accent">Tool</span></h1>
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('b64',this)">Base64</button>
+        <button class="tab" onclick="switchTab('url',this)">URL Encode</button>
+        <button class="tab" onclick="switchTab('hash',this)">Hash</button>
+        <button class="tab" onclick="switchTab('jwt',this)">JWT Decode</button>
+    </div>
+    <div id="tab-b64" class="panel active">
+        <textarea id="b64-input" class="textarea" placeholder="Enter text..." oninput="b64Encode()">Hello, World!</textarea>
+        <div class="action-bar"><button class="btn btn-primary" onclick="b64Encode()">Encode →</button><button class="btn btn-sm" onclick="b64Decode()">← Decode</button><button class="btn btn-sm" onclick="copy('b64-output')">📋</button></div>
+        <textarea id="b64-output" class="textarea mono" readonly></textarea>
+    </div>
+    <div id="tab-url" class="panel">
+        <textarea id="url-input" class="textarea" placeholder="Enter URL/text..." oninput="urlEncode()"></textarea>
+        <div class="action-bar"><button class="btn btn-primary" onclick="urlEncode()">Encode →</button><button class="btn btn-sm" onclick="urlDecode()">← Decode</button><button class="btn btn-sm" onclick="copy('url-output')">📋</button></div>
+        <textarea id="url-output" class="textarea mono" readonly></textarea>
+    </div>
+    <div id="tab-hash" class="panel">
+        <textarea id="hash-input" class="textarea" placeholder="Enter text to hash..." oninput="genHash()"></textarea>
+        <div class="hash-results" id="hash-results"></div>
+    </div>
+    <div id="tab-jwt" class="panel">
+        <textarea id="jwt-input" class="textarea mono" placeholder="Paste JWT token here..." oninput="decodeJWT()"></textarea>
+        <div class="jwt-parts" id="jwt-parts"></div>
+    </div>
+</div>
+<script src="app.js"></script>
+</body></html>
